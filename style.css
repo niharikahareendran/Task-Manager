@@ -1,0 +1,142 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #F8F3F8;
+    color: #51445E;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: #FFFFFF;
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(120, 95, 140, 0.12);
+}
+
+h1 {
+    color: #8D78B5;
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #A99BB7;
+    margin-bottom: 30px;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 2px solid #E8DFF0;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: #FCFAFD;
+}
+
+input:focus {
+    border-color: #C5B4E6;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 12px;
+    background: #DCD0F2;
+    color: #51445E;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #CBB9E9;
+    transform: translateY(-2px);
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+}
+
+li {
+    background: #F8F3F8;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+}
+
+/* Arrange each task neatly */
+li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F8F3F8;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+}
+
+/* Checkbox colour */
+li input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #B9A2D9;
+    cursor: pointer;
+}
+
+/* Task text */
+li span {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Completed task */
+.task-done {
+    background: #E5F2E9;
+}
+
+.task-done span {
+    color: #668B73;
+}
+
+.task-done input {
+    accent-color: #82B99A;
+}
+/* Delete button */
+.delete-button {
+    background: #F5D6E0;
+    color: #80586B;
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.delete-button:hover {
+    background: #EDBED0;
+}
