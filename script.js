@@ -3,8 +3,50 @@ const taskInput = document.getElementById("taskInput");
 const addButton = document.getElementById("addButton");
 const taskList = document.getElementById("taskList");
 
-// Add a new task
-addButton.addEventListener("click", function () {
+// Retrieve saved tasks
+let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+
+// Save tasks
+function saveTasks() {
+    localStorage.setItem("myTasks", JSON.stringify(tasks));
+}
+
+// Display tasks
+function displayTasks() {
+
+    taskList.innerHTML = "";
+
+    tasks.forEach(function(task, index) {
+
+        const li = document.createElement("li");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+
+        if (task.completed) {
+            li.classList.add("task-done");
+        }
+
+        li.appendChild(checkbox);
+        li.appendChild(span);
+        li.appendChild(deleteButton);
+
+        li.dataset.index = index;
+
+        taskList.appendChild(li);
+    });
+}
+
+// Add task
+addButton.addEventListener("click", function() {
 
     const taskText = taskInput.value.trim();
 
@@ -13,56 +55,44 @@ addButton.addEventListener("click", function () {
         return;
     }
 
-    const li = document.createElement("li");
+    tasks.push({
+        text: taskText,
+        completed: false
+    });
 
-    // Create checkbox
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
+    saveTasks();
+    displayTasks();
 
-    // Create task text
-    const span = document.createElement("span");
-    span.textContent = taskText;
-
-    // Create delete button
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "Delete";
-    deleteButton.className = "delete-button";
-
-    // Add elements to the list item
-    li.appendChild(checkbox);
-    li.appendChild(span);
-    li.appendChild(deleteButton);
-
-    // Add task to the webpage
-    taskList.appendChild(li);
-
-    // Clear input
     taskInput.value = "";
-
 });
 
-// Mark task as completed
-taskList.addEventListener("change", function (event) {
+// Complete task
+taskList.addEventListener("change", function(event) {
 
     if (event.target.type === "checkbox") {
 
-       const li = event.target.parentElement;
+        const index = Number(event.target.parentElement.dataset.index);
 
-        li.classList.toggle("task-done");
+        tasks[index].completed = event.target.checked;
 
+        saveTasks();
+        displayTasks();
     }
-
 });
 
-// Delete a task
-taskList.addEventListener("click", function (event) {
+// Delete task
+taskList.addEventListener("click", function(event) {
 
     if (event.target.classList.contains("delete-button")) {
 
-        const li = event.target.parentElement;
+        const index = Number(event.target.parentElement.dataset.index);
 
-        li.remove();
+        tasks.splice(index, 1);
 
+        saveTasks();
+        displayTasks();
     }
-
 });
+
+// Show saved tasks when page opens
+displayTasks();
